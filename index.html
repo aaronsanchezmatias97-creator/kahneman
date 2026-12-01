@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kahneman · Flashcards</title>
+<style>
+:root{--navy:#1F3864;--bg:#F5F7FB;--card:#fff;--txt:#1d2433;--mut:#6b7385;--line:#dde3ee;--red:#C62828;--ora:#E67E22;--grn:#2E7D32;--blu:#1565C0;--soft:#EAF0F8}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);-webkit-text-size-adjust:100%}
+header{background:var(--navy);color:#fff;padding:14px 16px calc(10px);position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:18px;font-weight:700}
+header p{margin:2px 0 0;font-size:12px;opacity:.8}
+nav{display:flex;gap:6px;margin-top:10px}
+nav button{flex:1;border:0;border-radius:8px;padding:8px 4px;font-size:14px;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
+nav button.on{background:#fff;color:var(--navy);font-weight:700}
+main{max-width:720px;margin:0 auto;padding:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--soft);border-radius:10px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--navy)}
+.stat span{font-size:12px;color:var(--mut)}
+.big{width:100%;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:700;background:var(--navy);color:#fff;cursor:pointer;margin-top:12px}
+.big:disabled{background:#9aa5bb}
+.sub{font-size:13px;color:var(--mut);margin:6px 0 0}
+select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);font-size:15px;background:#fff}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:6px}
+.fc{min-height:260px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:20px;background:var(--soft);color:var(--navy);margin-bottom:10px}
+.q{font-size:20px;font-weight:700;line-height:1.35}
+.a{font-size:16px;line-height:1.5;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.a .ex{display:block;margin-top:8px;color:var(--mut);font-style:italic}
+.hint{text-align:center;color:var(--mut);font-size:13px;margin-top:14px}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grades button{border:0;border-radius:10px;padding:12px 4px;color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.grades small{display:block;font-weight:400;font-size:11px;opacity:.9;margin-top:2px}
+.g0{background:var(--red)}.g1{background:var(--ora)}.g2{background:var(--grn)}.g3{background:var(--blu)}
+.bar{height:8px;background:var(--soft);border-radius:8px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--navy)}
+.item{border-bottom:1px solid var(--line);padding:12px 0}
+.item:last-child{border:0}
+.item .q{font-size:15px}
+.item .a{font-size:14px;margin-top:6px;padding-top:0;border:0;color:#333}
+.st{font-size:11px;color:var(--mut);margin-top:4px}
+.danger{background:none;border:1px solid var(--red);color:var(--red);border-radius:8px;padding:10px;width:100%;font-size:14px;cursor:pointer;margin-top:8px}
+.hidden{display:none}
+.done{text-align:center;padding:30px 10px}
+.done b{font-size:40px;display:block}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pensar rápido, pensar despacio</h1>
+  <p id="hdr">Flashcards · examen 29 ene 2027</p>
+  <nav>
+    <button data-v="inicio" class="on">Inicio</button>
+    <button data-v="estudiar">Estudiar</button>
+    <button data-v="lista">Tarjetas</button>
+  </nav>
+</header>
+
+<main>
+  <!-- INICIO -->
+  <section id="v-inicio">
+    <div class="panel">
+      <div class="stats">
+        <div class="stat"><b id="s-due">0</b><span>Para hoy</span></div>
+        <div class="stat"><b id="s-new">0</b><span>Nuevas</span></div>
+        <div class="stat"><b id="s-learn">0</b><span>Aprendidas</span></div>
+      </div>
+      <div class="bar"><i id="s-bar" style="width:0"></i></div>
+      <p class="sub" id="s-txt"></p>
+      <button class="big" id="go">Empezar repaso</button>
+      <p class="sub">Unos 10 minutos al día. Las tarjetas que fallas vuelven antes; las que sabes, cada vez más tarde.</p>
+    </div>
+    <div class="panel">
+      <label for="f-ses">Qué repasar</label>
+      <select id="f-ses"></select>
+      <p class="sub">Para el repaso normal deja «Todo el libro». Elige una sesión si quieres repasar solo ese tramo.</p>
+    </div>
+    <div class="panel">
+      <b>Días para el examen: <span id="s-days"></span></b>
+      <p class="sub">Cómo puntuar cada tarjeta: <b>Otra vez</b> = no lo sabía · <b>Difícil</b> = me costó · <b>Bien</b> = lo sabía · <b>Fácil</b> = sin pensar.</p>
+    </div>
+  </section>
+
+  <!-- ESTUDIAR -->
+  <section id="v-estudiar" class="hidden">
+    <div class="panel fc" id="card">
+      <div><span class="tag" id="c-tag"></span></div>
+      <div class="q" id="c-q"></div>
+      <div class="a hidden" id="c-a"></div>
+      <div class="hint" id="c-hint">Piensa la respuesta y toca la tarjeta para verla</div>
+    </div>
+    <div class="grades hidden" id="grades">
+      <button class="g0" data-g="0">Otra vez<small id="i0"></small></button>
+      <button class="g1" data-g="1">Difícil<small id="i1"></small></button>
+      <button class="g2" data-g="2">Bien<small id="i2"></small></button>
+      <button class="g3" data-g="3">Fácil<small id="i3"></small></button>
+    </div>
+    <p class="sub" id="c-left" style="text-align:center"></p>
+    <div class="panel done hidden" id="done"><b>✔</b><p>Repaso de hoy terminado.</p><p class="sub">Vuelve mañana: la app te enseñará solo lo que toca.</p></div>
+  </section>
+
+  <!-- LISTA -->
+  <section id="v-lista" class="hidden">
+    <div class="panel" id="list"></div>
+    <div class="panel">
+      <p class="sub">El progreso se guarda en este navegador y en este dispositivo.</p>
+      <button class="danger" id="reset">Borrar mi progreso</button>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ======== TARJETAS (se amplían en cada sesión) ======== */
+const SESIONES = {
+  "S1": "Sesión 1 · Introducción"
+};
+const CARDS = [
+  // Glosario
+  {id:"g-heuristica", s:"S1", t:"Concepto", q:"¿Qué es una heurística?", a:"Un atajo mental rápido para responder sin analizar. Lo usa todo el mundo, de forma automática (Sistema 1), y casi siempre funciona.", ex:"Pensar que un restaurante es bueno porque está lleno."},
+  {id:"g-sesgo", s:"S1", t:"Concepto", q:"¿Qué es un sesgo, según Kahneman?", a:"El error sistemático (siempre en la misma dirección) que produce una heurística cuando falla. Viene del funcionamiento normal del cerebro, no de los medios ni de las vivencias (eso sería un prejuicio).", ex:"Creer que Steve es bibliotecario porque «encaja»."},
+  {id:"g-heur-vs-sesgo", s:"S1", t:"Examen", q:"Diferencia entre heurística y sesgo, en una frase.", a:"La heurística es el atajo; el sesgo es el error sistemático que provoca ese atajo cuando falla."},
+  {id:"g-tasabase", s:"S1", t:"Concepto", q:"¿Qué es la tasa base?", a:"La frecuencia real de algo en la población. Solemos ignorarla cuando tenemos una descripción que nos «encaja».", ex:"Hay muchísimos más agricultores que bibliotecarios."},
+  {id:"g-represent", s:"S1", t:"Concepto", q:"¿Qué es la heurística de representatividad?", a:"Juzgar la probabilidad de algo por su parecido con un estereotipo.", ex:"Steve parece bibliotecario, luego «es» bibliotecario."},
+  {id:"g-dispon", s:"S1", t:"Concepto", q:"¿Qué es la heurística de disponibilidad?", a:"Creer que algo es más frecuente si nos viene fácilmente a la cabeza.", ex:"Más miedo a volar tras ver un accidente de avión en las noticias."},
+  {id:"g-anclaje", s:"S1", t:"Concepto", q:"¿Qué es el anclaje?", a:"Un primer número condiciona nuestra estimación aunque no tenga relación con lo que estimamos.", ex:"«Vale unos 500 €» y tu estimación se queda cerca de 500."},
+  {id:"g-sustitucion", s:"S1", t:"Concepto", q:"¿Qué es la sustitución?", a:"Ante una pregunta difícil, contestamos sin darnos cuenta otra más fácil.", ex:"«¿Invierto en esta empresa?» se convierte en «¿me gusta esta empresa?»."},
+  {id:"g-intuicion", s:"S1", t:"Concepto", q:"¿Qué es la intuición experta, según Kahneman?", a:"Reconocimiento: el experto ha visto la situación tantas veces que la identifica al instante, sin saber explicar por qué."},
+  // Ejemplos y preguntas de la Introducción
+  {id:"s1-steve", s:"S1", t:"Ejemplo", q:"Ejemplo de Steve: ¿qué ignora la gente y por qué se equivoca?", a:"Ignora la tasa base (hay muchos más agricultores que bibliotecarios) y juzga por el parecido con el estereotipo de bibliotecario (representatividad)."},
+  {id:"s1-bombero", s:"S1", t:"Ejemplo", q:"¿De dónde sale la intuición del jefe de bomberos?", a:"Del reconocimiento: su cerebro detectó sin que él fuera consciente señales que no cuadraban (suelo muy caliente, fuego demasiado silencioso) y le hizo sacar a su equipo."},
+  {id:"s1-1974", s:"S1", t:"Idea clave", q:"¿Cuál es la tesis del artículo de Kahneman y Tversky de 1974 (Apéndice A)?", a:"Los errores de juicio no salen de las emociones, sino del funcionamiento normal del pensamiento: las heurísticas."},
+  {id:"s1-tversky", s:"S1", t:"Idea clave", q:"¿Qué estudiaron Kahneman y Tversky al empezar a colaborar y qué descubrieron?", a:"Si los propios estadísticos tienen buenas intuiciones estadísticas. Descubrieron que no."},
+  {id:"s1-objetivo", s:"S1", t:"Idea clave", q:"¿Cuál es el objetivo del libro, según la Introducción?", a:"Dar un vocabulario para reconocer y nombrar los errores de juicio. Es más fácil verlos en los demás que en uno mismo."},
+  {id:"s1-master", s:"S1", t:"Inteligencia", q:"¿Qué relación tiene la Introducción con el análisis de inteligencia?", a:"El analista experto tiene intuiciones valiosas, pero también sesgos sistemáticos. La clave es saber cuándo fiarse de la intuición (cap. 22) y usar métodos que frenen los sesgos."}
+];
+const EXAM = new Date(2027,0,29);
+
+/* ======== ALMACENAMIENTO ======== */
+const KEY = "kahneman_srs_v1";
+let mem = {};
+function load(){ try{ mem = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ mem = {}; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(mem)); }catch(e){} }
+function st(id){ return mem[id] || {n:0, ef:2.5, iv:0, due:0}; }
+
+/* ======== SM-2 ======== */
+const DAY = 86400000;
+function today(){ const d=new Date(); d.setHours(0,0,0,0); return d.getTime(); }
+function schedule(s, g){ // g: 0 otra vez, 1 difícil, 2 bien, 3 fácil
+  s = {...s}; const q = [1,3,4,5][g];
+  if(g===0){ s.n=0; s.iv=0; s.due=Date.now()+60*1000; }
+  else{
+    if(s.n===0) s.iv = g===3 ? 3 : 1;
+    else if(s.n===1) s.iv = g===1 ? 3 : (g===3 ? 7 : 5);
+    else s.iv = Math.max(1, Math.round(s.iv * (g===1 ? 1.2 : s.ef) * (g===3 ? 1.3 : 1)));
+    s.n++; s.due = today() + s.iv*DAY;
+  }
+  s.ef = Math.max(1.3, s.ef + (0.1 - (5-q)*(0.08 + (5-q)*0.02)));
+  return s;
+}
+function label(s, g){
+  if(g===0) return "1 min";
+  const n = schedule(s,g).iv; return n===1 ? "1 día" : n+" días";
+}
+
+/* ======== LÓGICA ======== */
+let filtro = "todo", cola = [], actual = null;
+const $ = id => document.getElementById(id);
+function pool(){ return CARDS.filter(c => filtro==="todo" || c.s===filtro); }
+function pendientes(){
+  const now = Date.now();
+  const due = pool().filter(c => st(c.id).n>0 || st(c.id).due>0).filter(c => st(c.id).due <= now);
+  const nuevas = pool().filter(c => !mem[c.id]);
+  return due.sort((a,b)=>st(a.id).due-st(b.id).due).concat(nuevas);
+}
+function refresh(){
+  const p = pool(), now = Date.now();
+  const due = p.filter(c => mem[c.id] && st(c.id).due <= now).length;
+  const nuevas = p.filter(c => !mem[c.id]).length;
+  const learned = p.filter(c => st(c.id).n >= 2).length;
+  $("s-due").textContent = due; $("s-new").textContent = nuevas; $("s-learn").textContent = learned;
+  $("s-bar").style.width = (p.length ? Math.round(learned/p.length*100) : 0) + "%";
+  $("s-txt").textContent = `${learned} de ${p.length} tarjetas aprendidas (repasadas bien al menos dos veces).`;
+  $("go").disabled = due + nuevas === 0;
+  $("go").textContent = due + nuevas === 0 ? "Nada pendiente hoy" : `Empezar repaso (${due + nuevas})`;
+  $("s-days").textContent = Math.max(0, Math.ceil((EXAM - today())/DAY));
+  renderList();
+}
+function show(v){
+  ["inicio","estudiar","lista"].forEach(x => $("v-"+x).classList.toggle("hidden", x!==v));
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v===v));
+  if(v==="estudiar"){ cola = pendientes(); next(); } else refresh();
+  window.scrollTo(0,0);
+}
+function next(){
+  $("c-a").classList.add("hidden"); $("grades").classList.add("hidden"); $("c-hint").classList.remove("hidden");
+  if(!cola.length){ cola = pendientes().filter(c => st(c.id).due <= Date.now()); }
+  if(!cola.length){ $("card").classList.add("hidden"); $("done").classList.remove("hidden"); $("c-left").textContent=""; return; }
+  $("card").classList.remove("hidden"); $("done").classList.add("hidden");
+  actual = cola.shift();
+  $("c-tag").textContent = actual.t + " · " + (SESIONES[actual.s] || actual.s);
+  $("c-q").textContent = actual.q;
+  $("c-a").innerHTML = esc(actual.a) + (actual.ex ? `<span class="ex">Ejemplo: ${esc(actual.ex)}</span>` : "");
+  $("c-left").textContent = `Quedan ${cola.length + 1}`;
+}
+function reveal(){
+  if(!actual || !$("c-a").classList.contains("hidden")) return;
+  $("c-a").classList.remove("hidden"); $("c-hint").classList.add("hidden"); $("grades").classList.remove("hidden");
+  const s = st(actual.id); [0,1,2,3].forEach(g => $("i"+g).textContent = label(s,g));
+}
+function grade(g){
+  mem[actual.id] = schedule(st(actual.id), g); save();
+  if(g===0) cola.push(actual);
+  next();
+}
+function esc(t){ return t.replace(/[&<>]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[m])); }
+function renderList(){
+  const fmt = t => new Date(t).toLocaleDateString("es-ES",{day:"numeric",month:"short"});
+  $("list").innerHTML = pool().map(c => {
+    const s = mem[c.id]; const estado = !s ? "Nueva" : (s.n>=2 ? "Aprendida" : "Aprendiendo") + " · próximo repaso " + fmt(s.due);
+    return `<div class="item"><span class="tag">${esc(c.t)} · ${esc(SESIONES[c.s]||c.s)}</span><div class="q">${esc(c.q)}</div><div class="a">${esc(c.a)}${c.ex?`<span class="ex">Ejemplo: ${esc(c.ex)}</span>`:""}</div><div class="st">${estado}</div></div>`;
+  }).join("");
+}
+
+/* ======== EVENTOS ======== */
+load();
+$("f-ses").innerHTML = `<option value="todo">Todo el libro (${CARDS.length} tarjetas)</option>` +
+  Object.entries(SESIONES).map(([k,v]) => `<option value="${k}">${v} (${CARDS.filter(c=>c.s===k).length})</option>`).join("");
+$("f-ses").onchange = e => { filtro = e.target.value; refresh(); };
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.v));
+$("go").onclick = () => show("estudiar");
+$("card").onclick = reveal;
+document.querySelectorAll("#grades button").forEach(b => b.onclick = () => grade(+b.dataset.g));
+document.addEventListener("keydown", e => {
+  if($("v-estudiar").classList.contains("hidden")) return;
+  if(e.key===" "){ e.preventDefault(); reveal(); }
+  if(!$("grades").classList.contains("hidden") && ["1","2","3","4"].includes(e.key)) grade(+e.key-1);
+});
+$("reset").onclick = () => { if(confirm("¿Seguro que quieres borrar todo tu progreso?")){ mem = {}; save(); refresh(); } };
+$("hdr").textContent = `Flashcards · ${CARDS.length} tarjetas · examen 29 ene 2027`;
+refresh();
+</script>
+</body>
+</html>
