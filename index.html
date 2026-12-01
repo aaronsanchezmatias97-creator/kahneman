@@ -43,6 +43,18 @@ label{font-size:13px;color:var(--mut);display:block;margin-bottom:6px}
 .item .a{font-size:14px;margin-top:6px;padding-top:0;border:0;color:#333}
 .st{font-size:11px;color:var(--mut);margin-top:4px}
 .danger{background:none;border:1px solid var(--red);color:var(--red);border-radius:8px;padding:10px;width:100%;font-size:14px;cursor:pointer;margin-top:8px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:15px;line-height:1.4;cursor:pointer;color:var(--txt)}
+.opt.ok{border-color:var(--grn);background:#E8F5E9}.opt.ko{border-color:var(--red);background:#FFEBEE}
+.opt:disabled{cursor:default}
+.res{font-weight:700;margin-bottom:4px}
+.cu{scroll-margin-top:130px}
+.cu h1{font-size:20px;color:var(--navy);margin:0 0 4px}.cu h2{font-size:17px;color:var(--navy);margin:20px 0 8px}
+.cu p,.cu li{font-size:15px;line-height:1.55}.cu ul{padding-left:20px}
+.kbox{background:var(--soft);border-left:4px solid var(--navy);padding:10px 12px;border-radius:6px;font-weight:700;color:var(--navy);margin:10px 0;line-height:1.45}
+.ct{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.ct td,.ct th{border:1px solid var(--line);padding:7px;vertical-align:top;text-align:left;line-height:1.4}.ct th{background:var(--soft)}
+.gl{border-bottom:1px solid var(--line);padding:10px 0}.gl p{margin:4px 0}.gl .ex{color:var(--mut);font-style:italic;font-size:14px}
+details{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}summary{font-weight:700;cursor:pointer;line-height:1.4}
+.dl{display:block;text-align:center;text-decoration:none;margin-top:0}
 .hidden{display:none}
 .done{text-align:center;padding:30px 10px}
 .done b{font-size:40px;display:block}
@@ -54,8 +66,9 @@ label{font-size:13px;color:var(--mut);display:block;margin-bottom:6px}
   <p id="hdr">Flashcards · examen 29 ene 2027</p>
   <nav>
     <button data-v="inicio" class="on">Inicio</button>
-    <button data-v="estudiar">Estudiar</button>
-    <button data-v="lista">Tarjetas</button>
+    <button data-v="cuaderno">Cuaderno</button>
+    <button data-v="test">Test</button>
+    <button data-v="lista">Ver todas</button>
   </nav>
 </header>
 
@@ -99,7 +112,40 @@ label{font-size:13px;color:var(--mut);display:block;margin-bottom:6px}
       <button class="g3" data-g="3">Fácil<small id="i3"></small></button>
     </div>
     <p class="sub" id="c-left" style="text-align:center"></p>
-    <div class="panel done hidden" id="done"><b>✔</b><p>Repaso de hoy terminado.</p><p class="sub">Vuelve mañana: la app te enseñará solo lo que toca.</p></div>
+    <div class="panel done hidden" id="done"><b>✔</b><p>Repaso de hoy terminado.</p><p class="sub">Vuelve mañana: la app te enseñará solo lo que toca.</p><button class="big" onclick="show('inicio')">Volver al inicio</button></div>
+  </section>
+
+
+  <!-- CUADERNO -->
+  <section id="v-cuaderno" class="hidden"><!--CU--><div class="panel"><a class="big dl" href="Kahneman_cuaderno.pdf" download>Descargar el PDF</a>
+<p class="sub">Actualizado hasta: Sesión 1 · Introducción (págs. 13–32)</p>
+<label for="cu-ir" style="margin-top:10px">Ir a</label><select id="cu-ir"><option value="cu-gen">Lo general (mapa, método)</option><option value="cu-glo">Glosario</option><option value="cu-s0">Sesión 1 · Introducción (págs. 13–32)</option></select></div>
+<div class="panel cu" id="cu-gen"><h2>El libro en una frase</h2><div class="kbox">Pensamos con dos sistemas: uno rápido que usa atajos y otro lento y vago. Casi todos nuestros errores vienen de que el rápido decide y el lento no lo revisa.</div><table class="ct"><tr><th>Parte</th><th>De qué va</th></tr><tr><td><b>I. Dos sistemas (caps. 1–9)</b></td><td>Presenta a los dos «personajes»: el rápido y el lento.</td></tr><tr><td><b>II. Heurísticas y sesgos (caps. 10–18)</b></td><td>Los atajos del rápido y los errores que provocan.</td></tr><tr><td><b>III. Exceso de confianza (caps. 19–24)</b></td><td>Creemos saber más de lo que sabemos.</td></tr><tr><td><b>IV. Elecciones (caps. 25–34)</b></td><td>Cómo esos atajos afectan a decisiones con dinero y riesgo.</td></tr><tr><td><b>V. Dos yo (caps. 35–38)</b></td><td>Lo que vivimos frente a lo que recordamos.</td></tr></table><p><b>Truco:</b> Cuando no sepas de qué habla, pregúntate: «¿esto es el Sistema 1 equivocándose y el Sistema 2 sin enterarse?». Casi siempre la respuesta es sí.</p><h2>Cómo leer cada sesión</h2><table class="ct"><tr><td><b>Antes (5 min)</b></td><td>Lee la guía previa. Así sabes qué idea vas a encontrar y solo tienes que reconocerla.</td></tr><tr><td><b>Prepara el sitio</b></td><td>Misma hora y mismo lugar, móvil en otra habitación. Si la sesión pasa de una hora, pártela en dos.</td></tr><tr><td><b>Mientras lees</b></td><td>Haz los ejercicios que propone el libro. No tomes apuntes. Sáltate las notas al pie.</td></tr><tr><td><b>Marcas a lápiz</b></td><td><b>!</b> idea clave · <b>?</b> no lo entiendo (sigue leyendo y pregunta luego) · <b>E</b> ejemplo útil para el máster o tu trabajo.</td></tr><tr><td><b>Si pierdes el hilo</b></td><td>Para al final de la sección y di en una frase qué has leído. Si no te sale, relee el primer y el último párrafo de esa sección y sigue.</td></tr><tr><td><b>Al terminar</b></td><td>Escribe «hecho» y pasa tus «?». Recibes la ficha y 2–3 preguntas.</td></tr><tr><td><b>Niveles</b></td><td>Todo se lee entero. <b>Núcleo</b>: despacio y con ejercicios. <b>Apoyo</b>: ritmo normal. <b>Rápida</b>: de corrido, sin pararte en cifras.</td></tr></table></div>
+<div class="panel cu" id="cu-glo"><h2>Glosario</h2><div class="gl"><b>Heurística</b> <span class="tag">Intro</span><p>Atajo mental rápido para responder sin analizar. Lo usa todo el mundo, de forma automática (Sistema 1). Casi siempre funciona.</p><p class="ex">Ejemplo: Pensar que un restaurante es bueno porque está lleno.</p></div><div class="gl"><b>Sesgo</b> <span class="tag">Intro</span><p>Error sistemático (siempre en la misma dirección) que produce una heurística cuando falla. Viene del funcionamiento normal del cerebro, no de los medios ni de las vivencias (eso sería un prejuicio).</p><p class="ex">Ejemplo: Creer que Steve es bibliotecario porque «encaja».</p></div><div class="gl"><b>Tasa base</b> <span class="tag">Intro</span><p>Frecuencia real de algo en la población. Solemos ignorarla cuando tenemos una descripción que nos «encaja».</p><p class="ex">Ejemplo: Hay muchísimos más agricultores que bibliotecarios.</p></div><div class="gl"><b>Representatividad</b> <span class="tag">Intro</span><p>Heurística: juzgar la probabilidad por el parecido con un estereotipo.</p><p class="ex">Ejemplo: Steve parece bibliotecario, luego «es» bibliotecario.</p></div><div class="gl"><b>Disponibilidad</b> <span class="tag">Intro</span><p>Heurística: creer que algo es más frecuente si nos viene fácilmente a la cabeza.</p><p class="ex">Ejemplo: Más miedo a volar tras ver un accidente de avión en las noticias.</p></div><div class="gl"><b>Anclaje</b> <span class="tag">Intro</span><p>Heurística: un primer número condiciona la estimación aunque no tenga relación.</p><p class="ex">Ejemplo: «Vale unos 500 €» y tu estimación se queda cerca de 500.</p></div><div class="gl"><b>Sustitución</b> <span class="tag">Intro</span><p>Ante una pregunta difícil, contestamos sin darnos cuenta otra más fácil.</p><p class="ex">Ejemplo: «¿Invierto en esta empresa?» se convierte en «¿me gusta esta empresa?».</p></div><div class="gl"><b>Intuición experta</b> <span class="tag">Intro</span><p>No es magia: es reconocimiento. El experto ha visto la situación tantas veces que la identifica al instante.</p><p class="ex">Ejemplo: El jefe de bomberos que saca a su equipo antes de que se hunda el suelo.</p></div></div>
+<div class="panel cu" id="cu-s0"><h1>Sesión 1 · Introducción (págs. 13–32)</h1><p class="sub">Martes 1 de diciembre de 2026</p><h2>Guía previa</h2><p><b>Idea principal:</b> Kahneman quiere darte palabras para reconocer los errores de juicio. Es más fácil detectarlos en los demás que en uno mismo, y por eso el libro empieza poniéndoles nombre.</p><ul><li><b>Su colaboración con Amos Tversky</b> desde finales de los 60. Empezaron estudiando si los propios estadísticos tienen buenas intuiciones estadísticas, y resultó que no.</li><li><b>El artículo de 1974 en <i>Science</i></b> sobre heurísticas y sesgos (es el Apéndice A). Su tesis: los errores de juicio no salen de las emociones, sino del funcionamiento normal del pensamiento.</li><li><b>El ejemplo de Steve</b>, tímido y ordenado: la gente cree que es bibliotecario antes que agricultor porque encaja con el estereotipo, aunque haya muchísimos más agricultores. Primera aparición de las <b>tasas base</b> ignoradas.</li><li><b>La intuición experta</b> (el jefe de bomberos, el maestro de ajedrez): a veces acierta y a veces no, y el libro explica cuándo fiarse de ella.</li></ul><h2>Qué hay en cada tramo (págs. 20–32)</h2><table class="ct"><tr><td><b>El éxito del artículo de 1974</b></td><td>El artículo tuvo mucho impacto fuera de la psicología. Casi anecdótico.</td></tr><tr><td><b>La intuición experta</b></td><td>El jefe de bomberos saca a sus hombres de una casa sin saber por qué y segundos después se hunde el suelo. La intuición de un experto no es magia: es <b>reconocer algo que ya ha visto muchas veces</b>.</td></tr><tr><td><b>Pregunta difícil → pregunta fácil</b></td><td>Si te preguntan «¿debo invertir en esta empresa?», tu cabeza contesta en realidad «¿me gusta esta empresa?». Se llama <b>sustitución</b> y volverá a salir mucho.</td></tr><tr><td><b>Cómo se organiza el libro</b></td><td>Describe las cinco partes (ver el mapa al principio de este cuaderno).</td></tr></table><h2>Explicación: ¿qué es una heurística?</h2><p>Una <b>heurística</b> es un <b>atajo mental</b>: una regla rápida que usa el cerebro para responder sin pararse a calcular ni analizar. La hace el Sistema 1, de forma automática.</p><p><b>Ejemplo cotidiano:</b> para saber si un restaurante es bueno, miras si está lleno. No lees las críticas ni analizas la carta: usas el atajo «si hay mucha gente, será bueno». Casi siempre funciona, pero no siempre.</p><p><b>La clave del libro:</b> las heurísticas son útiles porque son rápidas y casi siempre aciertan. El problema es que a veces fallan <b>siempre de la misma manera</b>, y esos fallos repetidos son los <b>sesgos</b>. No son prejuicios que nos meten los medios: los tenemos todos por cómo funciona el cerebro.</p><div class="kbox">Heurística = el atajo. Sesgo = el error sistemático que produce ese atajo cuando falla.</div><p><b>Las tres que más vas a ver:</b></p><ul><li><b>Representatividad:</b> juzgas por el parecido con un estereotipo (Steve «parece» bibliotecario).</li><li><b>Disponibilidad:</b> crees que algo es más frecuente si te viene fácilmente a la cabeza (más miedo a volar tras ver un accidente en las noticias).</li><li><b>Anclaje:</b> un primer número te condiciona aunque no tenga nada que ver («vale unos 500 €» y tu estimación se queda cerca de 500).</li></ul><p><b>En inteligencia:</b> un analista que ve un patrón conocido («esto se parece al caso X») puede saltar a una conclusión por representatividad sin comprobar otras hipótesis. Para eso sirven técnicas como el análisis de hipótesis en competencia de Heuer: para frenar el atajo.</p><h2>Resumen de la Introducción</h2><div class="kbox">El libro quiere darte un vocabulario para detectar errores de juicio, en los demás y en ti mismo. Sin nombres para los errores, no los ves.</div><table class="ct"><tr><td><b>Steve</b></td><td>Parece bibliotecario, pero hay muchos más agricultores. Representatividad con la <b>tasa base</b> ignorada.</td></tr><tr><td><b>El jefe de bomberos</b></td><td>Su cerebro detectó, sin que él fuera consciente, señales que no cuadraban (suelo muy caliente, fuego demasiado silencioso). Intuición experta = <b>reconocimiento</b>.</td></tr><tr><td><b>El artículo de 1974</b></td><td>Los errores de juicio salen del funcionamiento normal del pensamiento, no de las emociones.</td></tr><tr><td><b>Kahneman y Tversky</b></td><td>Ni los estadísticos tienen buenas intuiciones estadísticas.</td></tr></table><p><b>Para el máster:</b> un analista con experiencia tiene intuiciones valiosas, pero también sesgos sistemáticos. Lo difícil es saber cuándo fiarse de su intuición (capítulo 22).</p><h2>Preguntas de repaso</h2><details><summary>1. ¿Qué diferencia hay entre una heurística y un sesgo?</summary><p>La heurística es un atajo mental que usa todo el mundo; el sesgo es el error sistemático que produce ese atajo cuando falla.</p></details><details><summary>2. En el ejemplo de Steve, ¿qué información ignora la gente y por qué se equivoca?</summary><p>Ignora la tasa base (hay muchos más agricultores que bibliotecarios) y juzga por el parecido con el estereotipo (representatividad).</p></details><details><summary>3. ¿De dónde sale la intuición del jefe de bomberos?</summary><p>Del reconocimiento: ha vivido tantos incendios que detecta señales sin ser consciente de ellas.</p></details></div><!--/CU--></section>
+
+  <!-- TEST -->
+  <section id="v-test" class="hidden">
+    <div class="panel" id="t-start">
+      <b>Test de comprensión</b>
+      <p class="sub">Preguntas tipo test para comprobar que has entendido cada sesión. Se barajan cada vez, y las que falles te las vuelvo a poner en el siguiente intento.</p>
+      <label for="t-ses" style="margin-top:12px">Qué sesión</label>
+      <select id="t-ses"></select>
+      <button class="big" id="t-go">Empezar test</button>
+      <div id="t-hist" class="sub" style="margin-top:12px"></div>
+    </div>
+    <div class="hidden" id="t-run">
+      <div class="panel">
+        <div class="sub" id="t-prog"></div>
+        <div class="bar"><i id="t-bar" style="width:0"></i></div>
+        <span class="tag" id="t-tag" style="margin-top:12px"></span>
+        <div class="q" id="t-q"></div>
+        <div id="t-opts" style="margin-top:14px"></div>
+        <div class="a hidden" id="t-exp"></div>
+      </div>
+      <button class="big hidden" id="t-next">Siguiente</button>
+    </div>
+    <div class="panel done hidden" id="t-end"></div>
   </section>
 
   <!-- LISTA -->
@@ -137,6 +183,22 @@ const CARDS = [
   {id:"s1-master", s:"S1", t:"Inteligencia", q:"¿Qué relación tiene la Introducción con el análisis de inteligencia?", a:"El analista experto tiene intuiciones valiosas, pero también sesgos sistemáticos. La clave es saber cuándo fiarse de la intuición (cap. 22) y usar métodos que frenen los sesgos."}
 ];
 const EXAM = new Date(2027,0,29);
+/* ======== TEST (c = índice de la correcta) ======== */
+const TEST = [
+  {id:"t1-01", s:"S1", q:"Según Kahneman, ¿qué es un sesgo?", o:["Un prejuicio que nos transmiten los medios de comunicación","El error sistemático que produce una heurística cuando falla","Una opinión basada en la experiencia personal","Un fallo de memoria puntual"], c:1, e:"El sesgo es el error que provoca el atajo (la heurística) cuando falla, y siempre en la misma dirección. No viene de los medios: lo tenemos todos por cómo funciona el cerebro."},
+  {id:"t1-02", s:"S1", q:"¿Qué es una heurística?", o:["Un razonamiento lento y riguroso","Un atajo mental rápido que casi siempre funciona","Un error de cálculo estadístico","Una técnica estructurada de análisis"], c:1, e:"Es un atajo que usa el Sistema 1 para responder rápido sin analizar. Casi siempre funciona; cuando falla de forma sistemática, aparece el sesgo."},
+  {id:"t1-03", s:"S1", q:"En el ejemplo de Steve (tímido y ordenado), ¿por qué se equivoca la gente al decir que es bibliotecario?", o:["Porque no conoce bien a Steve","Porque ignora que hay muchísimos más agricultores que bibliotecarios","Porque los bibliotecarios no suelen ser tímidos","Porque se deja llevar por sus emociones"], c:1, e:"Ignoran la tasa base: hay muchos más agricultores. Juzgan solo por el parecido con el estereotipo (representatividad)."},
+  {id:"t1-04", s:"S1", q:"¿Qué es la tasa base?", o:["La frecuencia real de algo en la población","El primer número que oímos al estimar algo","El margen de error de un experimento","La probabilidad que asigna la intuición"], c:0, e:"Es la frecuencia real en la población. En el caso de Steve: cuántos agricultores y cuántos bibliotecarios hay de verdad."},
+  {id:"t1-05", s:"S1", q:"Según Kahneman, ¿de dónde sale la intuición del jefe de bomberos?", o:["De un sexto sentido innato","De la suerte","Del reconocimiento de situaciones que ya ha vivido muchas veces","De un análisis rápido y consciente"], c:2, e:"La intuición experta es reconocimiento: su cerebro detectó señales que no cuadraban sin que él fuera consciente."},
+  {id:"t1-06", s:"S1", q:"¿Cuál es la tesis del artículo de Kahneman y Tversky de 1974?", o:["Los errores de juicio se deben a las emociones","Los errores de juicio salen del funcionamiento normal del pensamiento","Los expertos no cometen errores de juicio","La estadística es inútil para tomar decisiones"], c:1, e:"Los errores no salen de las emociones, sino de las heurísticas que usamos todos normalmente."},
+  {id:"t1-07", s:"S1", q:"Te preguntan «¿debo invertir en esta empresa?» y respondes pensando «¿me gusta esta empresa?». ¿Cómo se llama esto?", o:["Anclaje","Sustitución","Tasa base","Intuición experta"], c:1, e:"Sustitución: ante una pregunta difícil, contestamos sin darnos cuenta otra más fácil."},
+  {id:"t1-08", s:"S1", q:"Después de ver en las noticias un accidente de avión, te da más miedo volar. ¿Qué heurística actúa?", o:["Representatividad","Anclaje","Disponibilidad","Sustitución"], c:2, e:"Disponibilidad: creemos que algo es más frecuente si nos viene fácilmente a la cabeza."},
+  {id:"t1-09", s:"S1", q:"Un vendedor dice «esto suele valer unos 500 €» y tu estimación se queda cerca de esa cifra. ¿Qué heurística actúa?", o:["Anclaje","Disponibilidad","Representatividad","Reconocimiento"], c:0, e:"Anclaje: un primer número condiciona la estimación aunque no tenga relación."},
+  {id:"t1-10", s:"S1", q:"¿Qué quiere conseguir Kahneman con el libro, según la Introducción?", o:["Demostrar que la intuición nunca funciona","Dar un vocabulario para reconocer los errores de juicio","Enseñar estadística avanzada","Explicar cómo funciona físicamente el cerebro"], c:1, e:"Quiere darnos palabras para detectar errores de juicio, más fáciles de ver en los demás que en uno mismo."},
+  {id:"t1-11", s:"S1", q:"Kahneman y Tversky empezaron estudiando si los estadísticos tenían buenas intuiciones estadísticas. ¿Qué descubrieron?", o:["Que sí las tenían","Que no las tenían","Que solo las tenían los más jóvenes","Que dependía del tipo de problema"], c:1, e:"Ni siquiera los estadísticos tienen buenas intuiciones estadísticas: la formación no elimina los sesgos."},
+  {id:"t1-12", s:"S1", q:"Un analista ve un caso «que se parece mucho al caso X» y concluye que es lo mismo sin comprobar otras hipótesis. ¿Qué heurística está usando?", o:["Disponibilidad","Representatividad","Anclaje","Ninguna: es intuición experta fiable"], c:1, e:"Representatividad: juzga por el parecido. Técnicas como el análisis de hipótesis en competencia de Heuer sirven para frenar ese atajo."}
+];
+
 
 /* ======== ALMACENAMIENTO ======== */
 const KEY = "kahneman_srs_v1";
@@ -189,9 +251,10 @@ function refresh(){
   renderList();
 }
 function show(v){
-  ["inicio","estudiar","lista"].forEach(x => $("v-"+x).classList.toggle("hidden", x!==v));
-  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v===v));
+  ["inicio","estudiar","cuaderno","test","lista"].forEach(x => $("v-"+x).classList.toggle("hidden", x!==v));
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v===(v==="estudiar"?"inicio":v)));
   if(v==="estudiar"){ cola = pendientes(); next(); } else refresh();
+  if(v==="test"){ $("t-run").classList.add("hidden"); $("t-end").classList.add("hidden"); $("t-start").classList.remove("hidden"); tHist(); }
   window.scrollTo(0,0);
 }
 function next(){
@@ -224,6 +287,65 @@ function renderList(){
   }).join("");
 }
 
+
+/* ======== LÓGICA TEST ======== */
+const TKEY = "kahneman_test_v1";
+let tmem = {};
+try{ tmem = JSON.parse(localStorage.getItem(TKEY)) || {}; }catch(e){ tmem = {}; }
+function tsave(){ try{ localStorage.setItem(TKEY, JSON.stringify(tmem)); }catch(e){} }
+let tq = [], ti = 0, tok = 0, tfail = [];
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function tPool(){ const v = $("t-ses").value; return TEST.filter(x => v==="todo" || x.s===v); }
+function tHist(){
+  const h = tmem.hist || [];
+  const pend = (tmem.fail || []).length;
+  $("t-hist").innerHTML = (h.length ? "Últimos intentos: " + h.slice(-5).reverse().map(x => `<b>${x.n}/${x.t}</b> (${x.d})`).join(" · ") : "Aún no has hecho ningún test.") +
+    (pend ? `<br>Tienes <b>${pend}</b> pregunta(s) falladas pendientes: saldrán primero.` : "");
+}
+function tStart(){
+  const p = tPool(); const f = new Set(tmem.fail || []);
+  tq = shuffle(p.filter(x => f.has(x.id))).concat(shuffle(p.filter(x => !f.has(x.id))));
+  ti = 0; tok = 0; tfail = [];
+  $("t-start").classList.add("hidden"); $("t-end").classList.add("hidden"); $("t-run").classList.remove("hidden");
+  tShow();
+}
+function tShow(){
+  const x = tq[ti];
+  $("t-prog").textContent = `Pregunta ${ti+1} de ${tq.length} · Aciertos: ${tok}`;
+  $("t-bar").style.width = Math.round(ti/tq.length*100) + "%";
+  $("t-tag").textContent = SESIONES[x.s] || x.s;
+  $("t-q").textContent = x.q;
+  $("t-exp").classList.add("hidden"); $("t-next").classList.add("hidden");
+  const orden = shuffle(x.o.map((t,i)=>({t,i})));
+  $("t-opts").innerHTML = orden.map(o => `<button class="opt" data-i="${o.i}">${esc(o.t)}</button>`).join("");
+  document.querySelectorAll("#t-opts .opt").forEach(b => b.onclick = () => tAnswer(+b.dataset.i));
+}
+function tAnswer(i){
+  const x = tq[ti], ok = i === x.c;
+  document.querySelectorAll("#t-opts .opt").forEach(b => {
+    b.disabled = true; const bi = +b.dataset.i;
+    if(bi === x.c) b.classList.add("ok"); else if(bi === i) b.classList.add("ko");
+  });
+  if(ok) tok++; else tfail.push(x.id);
+  $("t-exp").innerHTML = `<div class="res" style="color:${ok?'var(--grn)':'var(--red)'}">${ok?'¡Correcto!':'No es correcta.'}</div>${esc(x.e)}`;
+  $("t-exp").classList.remove("hidden");
+  $("t-next").textContent = ti+1 < tq.length ? "Siguiente" : "Ver resultado";
+  $("t-next").classList.remove("hidden");
+}
+function tNext(){ ti++; if(ti < tq.length) tShow(); else tEnd(); }
+function tEnd(){
+  const ids = new Set(tq.map(x=>x.id));
+  tmem.fail = (tmem.fail || []).filter(id => !ids.has(id)).concat(tfail);
+  tmem.hist = (tmem.hist || []).concat([{n:tok, t:tq.length, d:new Date().toLocaleDateString("es-ES",{day:"numeric",month:"short"})}]);
+  tsave();
+  const nota = Math.round(tok/tq.length*100)/10;
+  const msg = nota >= 9 ? "Lo dominas." : nota >= 7 ? "Bien. Repasa las que has fallado." : nota >= 5 ? "Aprobado justo: vuelve a mirar la ficha en el cuaderno." : "Vuelve a leer la ficha del cuaderno y repite el test.";
+  $("t-run").classList.add("hidden");
+  $("t-end").innerHTML = `<b>${nota.toString().replace(".",",")}</b><p>${tok} de ${tq.length} aciertos</p><p class="sub">${msg}</p><button class="big" id="t-again">Volver</button>`;
+  $("t-end").classList.remove("hidden");
+  $("t-again").onclick = () => { $("t-end").classList.add("hidden"); $("t-start").classList.remove("hidden"); tHist(); };
+}
+
 /* ======== EVENTOS ======== */
 load();
 $("f-ses").innerHTML = `<option value="todo">Todo el libro (${CARDS.length} tarjetas)</option>` +
@@ -238,7 +360,12 @@ document.addEventListener("keydown", e => {
   if(e.key===" "){ e.preventDefault(); reveal(); }
   if(!$("grades").classList.contains("hidden") && ["1","2","3","4"].includes(e.key)) grade(+e.key-1);
 });
-$("reset").onclick = () => { if(confirm("¿Seguro que quieres borrar todo tu progreso?")){ mem = {}; save(); refresh(); } };
+$("t-ses").innerHTML = `<option value="todo">Todo lo leído (${TEST.length} preguntas)</option>` +
+  Object.entries(SESIONES).map(([k,v]) => `<option value="${k}">${v} (${TEST.filter(x=>x.s===k).length})</option>`).join("");
+$("t-go").onclick = tStart;
+$("cu-ir").onchange = e => document.getElementById(e.target.value).scrollIntoView({behavior:"smooth"});
+$("t-next").onclick = tNext;
+$("reset").onclick = () => { if(confirm("¿Seguro que quieres borrar todo tu progreso?")){ mem = {}; save(); tmem = {}; tsave(); refresh(); } };
 $("hdr").textContent = `Flashcards · ${CARDS.length} tarjetas · examen 29 ene 2027`;
 refresh();
 </script>
